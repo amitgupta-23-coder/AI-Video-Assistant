@@ -1,0 +1,19 @@
+# Environment
+.env
+.env.*
+!.env.example
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Generated databases
+vector_db/
+chroma_db/
+
+# Downloads
+downloads/
+
+# IDE
+.vscode/
