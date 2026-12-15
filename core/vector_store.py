@@ -3,7 +3,7 @@ from langchain_chroma import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
-
+import uuid
 
 CHROMA_DIR = "vector_db"
 COLLECTION_NAME = "meeting_transcript"
@@ -35,7 +35,8 @@ def build_vector_store(transcipt:str)->Chroma:
     vector_store = Chroma.from_documents(
         documents=docs,
         embedding=embeddings,
-        collection_name=COLLECTION_NAME,
+        # collection_name=COLLECTION_NAME,
+        collection_name=f"{COLLECTION_NAME}_{uuid.uuid4().hex}",
         persist_directory=CHROMA_DIR
     )
 

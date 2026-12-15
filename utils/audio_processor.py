@@ -26,9 +26,11 @@ def download_youtube_audio(url :str)->str:
         "quiet":True,
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        info = ydl.extract_info(url,download=True)
-        # filename = ydl.prepare_filename(info).replace(".webm",".wav").replace(".m4a",".wav")
+        info = ydl.extract_info(url, download=True)
         filename = os.path.splitext(ydl.prepare_filename(info))[0] + ".wav"
+
+        # if not filename or not os.path.exists(filename):
+        #     raise FileNotFoundError(f"Downloaded WAV file not found: {filename}")
 
     return filename
 # data = download_youtube_audio("https://www.youtube.com/watch?v=Lg-meK5IU8Q")
