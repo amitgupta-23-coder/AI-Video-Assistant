@@ -2,13 +2,13 @@ import yt_dlp
 from pydub import AudioSegment
 import os
 
-DOWNLOAD_DIR = "D:/VideoAgent/downloads"
-os.makedirs(DOWNLOAD_DIR,exist_ok=True)
+# DOWNLOAD_DIR = "D:/VideoAgent/downloads"
+# os.makedirs(DOWNLOAD_DIR,exist_ok=True)
 
 
-# BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# DOWNLOAD_DIR = os.path.join(BASE_DIR, "downloads")
-# os.makedirs(DOWNLOAD_DIR, exist_ok=True)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOWNLOAD_DIR = os.path.join(BASE_DIR, "downloads")
+os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 
 
 def download_youtube_audio(url :str)->str:
