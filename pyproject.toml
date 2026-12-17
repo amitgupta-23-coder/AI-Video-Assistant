@@ -27,7 +27,7 @@ dependencies = [
     "torch>=2.15.0",
     "torchaudio>=2.11.1",
     "transformers>=5.26.0",
-    "yt-dlp>=2026.11.23",
+    "yt-dlp[default]>=2026.12.12",
 ]
 
 [project.scripts]
